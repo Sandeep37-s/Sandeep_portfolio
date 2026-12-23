@@ -106,3 +106,16 @@
   .badge { animation: none; opacity: 1; }
   .hero-glow-orb, .float-badge, .scroll-line, .hero-tag::before, .timeline-dot.in-view { animation: none; }
 }
+
+/* ---- Safety net: no JavaScript, or scripts failed to start ----
+   index.html adds .js to <html> right away and removes it again if the
+   modules haven't booted after 4s. Without .js nothing may stay hidden. */
+html:not(.js) main { opacity: 1; }
+html:not(.js) .reveal,
+html:not(.js) .reveal-left,
+html:not(.js) .reveal-right { opacity: 1; transform: none; filter: none; }
+html:not(.js) .badge,
+html:not(.js) .project-tag { opacity: 1; transform: none; }
+html:not(.js) #loader,
+html:not(.js) #intro-canvas,
+html:not(.js) #skip-intro { display: none; }

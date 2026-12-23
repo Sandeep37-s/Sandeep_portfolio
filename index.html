@@ -18,6 +18,16 @@
 <link rel="stylesheet" href="css/animations.css" />
 <link rel="stylesheet" href="css/intro.css" />
 <link rel="stylesheet" href="css/responsive.css" />
+
+<script>
+  // The intro and scroll animations only apply while <html> has the "js" class.
+  // If the module scripts never start (file opened from disk, blocked script,
+  // very slow network), the class is removed so the page still shows.
+  document.documentElement.classList.add('js');
+  setTimeout(function () {
+    if (!window.__portfolioBooted) document.documentElement.classList.remove('js');
+  }, 4000);
+</script>
 </head>
 <body>
 
@@ -56,43 +66,44 @@
 
     <div class="hero-float-badges" aria-hidden="true">
       <span class="float-badge" style="top:18%; left:6%; animation-delay:0s;">LangChain</span>
-      <span class="float-badge" style="top:68%; left:4%; animation-delay:1.2s;">PyTorch</span>
+      <span class="float-badge" style="top:30%; left:56%; animation-delay:1.2s;">PyTorch</span>
       <span class="float-badge" style="top:12%; left:82%; animation-delay:0.6s;">RAG</span>
       <span class="float-badge" style="top:75%; left:80%; animation-delay:1.8s;">FastAPI</span>
     </div>
 
     <div class="hero-content">
-      <div class="hero-tag reveal reveal-hero" style="--i:0;">Available for Internships & Collaborations</div>
+      <div class="hero-tag reveal reveal-hero" style="--i:0;">Open to AI/ML Engineer &amp; SDE roles</div>
       <h1 class="hero-name reveal reveal-hero" style="--i:1;">
         Sandeep<br>
         <span class="line2">Kumar</span>
       </h1>
-      <p class="hero-role reveal reveal-hero" style="--i:2;"><span id="role-text"></span><span class="caret"></span></p>
+      <p class="hero-role reveal reveal-hero" style="--i:2;"><span id="role-text">// AI Engineer · GenAI Developer · SDE</span><span class="caret"></span></p>
       <p class="hero-desc reveal reveal-hero" style="--i:3;">
-        B.Tech CSE student building intelligent systems — from LLM pipelines and RAG applications to computer vision and multi-agent AI. I turn complex ideas into real, working products.
+        AI Engineer at Dhruva Technology and 2026 B.Tech CSE graduate. I build LLM, RAG and multi-agent applications for production, and ship full products in Next.js, Flutter and C#.
       </p>
       <div class="hero-btns reveal reveal-hero" style="--i:4; display:flex; gap:16px; flex-wrap:wrap;">
         <a href="#projects" class="btn btn-primary">View Projects</a>
         <a href="#contact" class="btn btn-outline">Contact Me</a>
+        <a href="assets/Sandeep_Kumar_Resume.pdf" target="_blank" rel="noopener" class="btn btn-outline">Resume ↓</a>
         <a href="https://github.com/Sandeep37-s" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
       </div>
     </div>
 
     <div class="hero-stats reveal reveal-hero" style="--i:5;">
       <div class="stat-card glass-card">
-        <span class="stat-num" data-value="7.3">7.3</span>
+        <span class="stat-num" data-value="7.5">7.5</span>
         <span class="stat-label">CGPA / 10</span>
       </div>
       <div class="stat-card glass-card">
-        <span class="stat-num" data-value="3">3+</span>
-        <span class="stat-label">Internships</span>
+        <span class="stat-num" data-value="4">4</span>
+        <span class="stat-label">AI Roles</span>
       </div>
       <div class="stat-card glass-card">
-        <span class="stat-num" data-value="5">5</span>
+        <span class="stat-num" data-value="10+">10+</span>
         <span class="stat-label">Projects</span>
       </div>
       <div class="stat-card glass-card">
-        <span class="stat-num" data-value="10">10+</span>
+        <span class="stat-num" data-value="25+">25+</span>
         <span class="stat-label">Technologies</span>
       </div>
     </div>
@@ -109,8 +120,8 @@
       <div class="about-text">
         <div class="section-eyebrow reveal">01 · About</div>
         <h2 class="section-title reveal">Who I <em>Am</em></h2>
-        <p class="reveal reveal-left">I'm a B.Tech Computer Science and Engineering student at the Central University of Jammu with practical experience in Machine Learning, Data Science, Generative AI, Retrieval-Augmented Generation (RAG), Computer Vision, and Large Language Models. I enjoy building AI-powered applications that solve real-world problems.</p>
-        <p class="reveal reveal-left">From end-to-end ML workflows to LLM-powered multi-agent systems, I enjoy the full stack of AI engineering — data, models, APIs, and deployment. I'm especially drawn to RAG, computer vision, and autonomous AI agents.</p>
+        <p class="reveal reveal-left">I'm an AI Engineer at Dhruva Technology and a 2026 B.Tech Computer Science and Engineering graduate from the Central University of Jammu. I build LLM-powered and RAG-based applications for production with Python, LangChain and FastAPI.</p>
+        <p class="reveal reveal-left">Beyond Python I ship complete products: a Next.js/React web app, an offline YOLO object-detection app in Flutter, and a C#/WPF desktop spreadsheet app. I'm especially drawn to RAG, autonomous AI agents, LLM fine-tuning and computer vision.</p>
       </div>
       <div class="about-facts">
         <div class="fact-row glass-card reveal reveal-right">
@@ -124,21 +135,21 @@
           <span class="fact-icon">🧠</span>
           <div>
             <div class="fact-title">Generative AI & LLMs</div>
-            <div class="fact-desc">Building LLM applications with LangChain, RAG architectures, ChromaDB, LangGraph, CrewAI, and prompt engineering.</div>
+            <div class="fact-desc">LLM apps with LangChain, LangGraph and CrewAI, RAG over ChromaDB, and fine-tuning with LoRA/QLoRA (PEFT, TRL).</div>
           </div>
         </div>
         <div class="fact-row glass-card reveal reveal-right">
           <span class="fact-icon">👁️</span>
           <div>
             <div class="fact-title">Computer Vision & NLP</div>
-            <div class="fact-desc">Image analysis with OpenCV, HSV color detection, and natural language processing using NLTK and transformers.</div>
+            <div class="fact-desc">Real-time YOLO detection on-device with ONNX Runtime, image analysis with OpenCV, and NLP with NLTK and Transformers.</div>
           </div>
         </div>
         <div class="fact-row glass-card reveal reveal-right">
           <span class="fact-icon">🚀</span>
           <div>
             <div class="fact-title">Deployment & APIs</div>
-            <div class="fact-desc">Deploying AI applications with Flask and FastAPI, containerized with Docker, integrated with MySQL.</div>
+            <div class="fact-desc">APIs with FastAPI and Flask, web apps in Next.js/React, Docker, Azure VMs, MySQL and SQLite.</div>
           </div>
         </div>
       </div>
@@ -155,6 +166,10 @@
           <div class="skill-cat-title">Languages</div>
           <div class="skill-badges">
             <span class="badge">Python</span>
+            <span class="badge">TypeScript</span>
+            <span class="badge">JavaScript</span>
+            <span class="badge">C#</span>
+            <span class="badge">Dart</span>
             <span class="badge">C</span>
             <span class="badge">C++</span>
             <span class="badge">Java</span>
@@ -164,11 +179,14 @@
         <div class="skill-category glass-card reveal">
           <div class="skill-cat-title">AI / ML Frameworks</div>
           <div class="skill-badges">
-            <span class="badge">TensorFlow</span>
             <span class="badge">PyTorch</span>
+            <span class="badge">TensorFlow</span>
+            <span class="badge">Hugging Face</span>
+            <span class="badge">PEFT / QLoRA</span>
             <span class="badge">Scikit-learn</span>
             <span class="badge">NLTK</span>
             <span class="badge">OpenCV</span>
+            <span class="badge">ONNX Runtime</span>
           </div>
         </div>
         <div class="skill-category glass-card reveal">
@@ -184,13 +202,19 @@
           </div>
         </div>
         <div class="skill-category glass-card reveal">
-          <div class="skill-cat-title">Deployment & Tools</div>
+          <div class="skill-cat-title">Web, Apps & Tools</div>
           <div class="skill-badges">
-            <span class="badge">Flask</span>
             <span class="badge">FastAPI</span>
+            <span class="badge">Flask</span>
+            <span class="badge">Next.js</span>
+            <span class="badge">React</span>
+            <span class="badge">Flutter</span>
+            <span class="badge">WPF / .NET</span>
             <span class="badge">Docker</span>
+            <span class="badge">Azure</span>
             <span class="badge">Git/GitHub</span>
             <span class="badge">MySQL</span>
+            <span class="badge">SQLite</span>
             <span class="badge">Linux</span>
             <span class="badge">Jupyter</span>
           </div>
@@ -209,13 +233,12 @@
         <div class="timeline-item reveal reveal-left">
           <div class="timeline-dot"></div>
           <div class="timeline-card glass-card">
-            <div class="timeline-period">Jan 2026 – Jun 2026</div>
-            <div class="timeline-role">AI Intern</div>
-            <div class="timeline-company">National Informatics Centre (NIC)</div>
+            <div class="timeline-period">Jul 2026 – Present</div>
+            <div class="timeline-role">AI Engineer</div>
+            <div class="timeline-company">Dhruva Technology</div>
             <ul class="timeline-bullets">
-              <li>Developed a Retrieval-Augmented Generation (RAG) based document intelligence system for indexing and querying PDF documents.</li>
-              <li>Built an AI-powered land information chatbot using LLMs, Vector Databases and Semantic Search.</li>
-              <li>Implemented end-to-end Generative AI pipelines involving document processing, embeddings, prompt engineering and context-aware response generation.</li>
+              <li>Build LLM-powered and RAG-based applications for production use cases.</li>
+              <li>Develop generative AI pipelines with Python, LangChain and FastAPI, from prototype to deployment.</li>
             </ul>
           </div>
         </div>
@@ -223,7 +246,21 @@
         <div class="timeline-item reveal reveal-right">
           <div class="timeline-dot"></div>
           <div class="timeline-card glass-card">
-            <div class="timeline-period">May 2025 – Jun 2025</div>
+            <div class="timeline-period">Jan 2026 – Jun 2026</div>
+            <div class="timeline-role">AI Intern</div>
+            <div class="timeline-company">National Informatics Centre (NIC)</div>
+            <ul class="timeline-bullets">
+              <li>Engineered a RAG-based document intelligence system with LangChain, ChromaDB and FastAPI.</li>
+              <li>Built an AI-powered land information chatbot using LLMs, Vector Databases and Semantic Search.</li>
+              <li>Implemented end-to-end Generative AI pipelines involving document processing, embeddings, prompt engineering and context-aware response generation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal reveal-left">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <div class="timeline-period">Jun 2025 – Dec 2025</div>
             <div class="timeline-role">Machine Learning Intern</div>
             <div class="timeline-company">Vaishnav Technologies · Online</div>
             <ul class="timeline-bullets">
@@ -234,10 +271,10 @@
           </div>
         </div>
 
-        <div class="timeline-item reveal reveal-left">
+        <div class="timeline-item reveal reveal-right">
           <div class="timeline-dot"></div>
           <div class="timeline-card glass-card">
-            <div class="timeline-period">Jan 2025 – Feb 2025</div>
+            <div class="timeline-period">Jan 2025 – Jul 2025</div>
             <div class="timeline-role">GenAI Intern</div>
             <div class="timeline-company">Innomatics Research Labs · Online</div>
             <ul class="timeline-bullets">
@@ -260,9 +297,23 @@
       <div class="projects-grid">
 
         <div class="project-card glass-card reveal">
+          <div class="project-type">GenAI · Agents · Full-stack</div>
+          <div class="project-title">AI Job-Hunt Agent + Dispatch Web App</div>
+          <div class="project-desc">Autonomous agent on an Azure VM that finds 0–2 year AI/ML openings, filters out senior roles, agencies and fake posts, and drafts a tailored email for each, covered by 50 automated tests. Plus a Next.js/React app for bulk applications with Google sign-in and the Gmail API.</div>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Azure OpenAI</span>
+            <span class="project-tag">SQLite</span>
+            <span class="project-tag">Next.js</span>
+            <span class="project-tag">TypeScript</span>
+          </div>
+          <a class="project-link" href="https://github.com/Sandeep37-s/bulk-job-application-mail" target="_blank" rel="noopener">View code ↗</a>
+        </div>
+
+        <div class="project-card glass-card reveal">
           <div class="project-type">GenAI · Multi-Agent System</div>
           <div class="project-title">Financial Deep Research Agent</div>
-          <div class="project-desc">A multi-agent GenAI system for financial research with query planning and sector-based routing. Integrates RAG with ChromaDB, web search, and financial APIs for market analysis. Deployed with LangGraph/CrewAI and FastAPI.</div>
+          <div class="project-desc">A multi-agent GenAI system for company and market research with query planning and sector-based routing. Combines RAG over ChromaDB, web search and financial APIs, with financial metrics computed in Python.</div>
           <div class="project-tags">
             <span class="project-tag">LangGraph</span>
             <span class="project-tag">CrewAI</span>
@@ -270,42 +321,85 @@
             <span class="project-tag">ChromaDB</span>
             <span class="project-tag">RAG</span>
           </div>
+          <a class="project-link" href="https://github.com/Sandeep37-s/Financial-Deep-Research-Agent" target="_blank" rel="noopener">View code ↗</a>
+        </div>
+
+        <div class="project-card glass-card reveal">
+          <div class="project-type">Computer Vision · Mobile</div>
+          <div class="project-title">On-Device Object Detection App</div>
+          <div class="project-desc">Android app that runs real-time YOLO detection fully offline on the phone camera or CCTV/IP streams. Users pick from 80 COCO classes and a confidence threshold, with live boxes and per-frame inference time.</div>
+          <div class="project-tags">
+            <span class="project-tag">Flutter</span>
+            <span class="project-tag">Dart</span>
+            <span class="project-tag">YOLO26n</span>
+            <span class="project-tag">ONNX Runtime</span>
+          </div>
+          <a class="project-link" href="https://github.com/Sandeep37-s/object-detection-using-cctv-and-phone-camera" target="_blank" rel="noopener">View code ↗</a>
+        </div>
+
+        <div class="project-card glass-card reveal">
+          <div class="project-type">Desktop App · C#</div>
+          <div class="project-title">ExcelClone</div>
+          <div class="project-desc">Offline Windows spreadsheet app with ribbon controls, formula calculation, charting and data tools. Reads and writes Excel workbooks through OpenXML and ships as a portable download.</div>
+          <div class="project-tags">
+            <span class="project-tag">C#</span>
+            <span class="project-tag">.NET 10</span>
+            <span class="project-tag">WPF</span>
+            <span class="project-tag">ClosedXML</span>
+          </div>
+          <a class="project-link" href="https://github.com/Sandeep37-s/excel-clone" target="_blank" rel="noopener">View code ↗</a>
+        </div>
+
+        <div class="project-card glass-card reveal">
+          <div class="project-type">LLM Fine-Tuning</div>
+          <div class="project-title">TinyLlama Fine-Tuning</div>
+          <div class="project-desc">Instruction-tuned TinyLlama 1.1B on the Guanaco dataset with QLoRA (4-bit NF4 quantization + LoRA adapters), trained on a single Tesla T4 GPU by updating only lightweight adapter layers.</div>
+          <div class="project-tags">
+            <span class="project-tag">Transformers</span>
+            <span class="project-tag">PEFT</span>
+            <span class="project-tag">TRL</span>
+            <span class="project-tag">PyTorch</span>
+          </div>
+          <a class="project-link" href="https://github.com/Sandeep37-s/TinyLlama-fine-tuning" target="_blank" rel="noopener">View code ↗</a>
         </div>
 
         <div class="project-card glass-card reveal">
           <div class="project-type">Computer Vision</div>
           <div class="project-title">AyuScan — AI Health Analyzer</div>
-          <div class="project-desc">A computer vision-based health analysis system detecting visible health indicators from facial images using OpenCV and HSV color analysis. Deployed as an end-to-end Flask web application for image processing and result visualization.</div>
+          <div class="project-desc">A computer vision-based health analysis system detecting visible health indicators from facial images using OpenCV and HSV color analysis, served as an end-to-end Flask web application.</div>
           <div class="project-tags">
             <span class="project-tag">Python</span>
             <span class="project-tag">OpenCV</span>
             <span class="project-tag">HSV Analysis</span>
             <span class="project-tag">Flask</span>
           </div>
+          <a class="project-link" href="https://github.com/Sandeep37-s/ayuScan" target="_blank" rel="noopener">View code ↗</a>
         </div>
 
         <div class="project-card glass-card reveal">
           <div class="project-type">AI · Automation · Privacy</div>
           <div class="project-title">WildGuard AI — Crime Reporting Bot</div>
-          <div class="project-desc">An AI-powered Telegram bot for anonymous wildlife crime classification and reporting. Features MySQL-based secure storage, real-time admin alerting, and a privacy-first architecture protecting user identity.</div>
+          <div class="project-desc">An AI-powered Telegram bot for anonymous wildlife crime classification and reporting, with MySQL storage, real-time admin alerts and a privacy-first design that protects user identity.</div>
           <div class="project-tags">
             <span class="project-tag">Python</span>
             <span class="project-tag">Telegram Bot</span>
             <span class="project-tag">MySQL</span>
             <span class="project-tag">AI Classification</span>
           </div>
+          <a class="project-link" href="https://github.com/Sandeep37-s/Wildguard_AI-forest-saver-" target="_blank" rel="noopener">View code ↗</a>
         </div>
 
         <div class="project-card glass-card reveal">
           <div class="project-type">Research · Cybersecurity</div>
           <div class="project-title">Intrusion Detection Systems: A Review</div>
-          <div class="project-desc">A systematic research review of classical, ML-based, and hybrid intrusion detection approaches. Compares accuracy, precision, recall, and F1-score while analyzing deployment feasibility, scalability, and latency in real environments.</div>
+          <div class="project-desc">A systematic review of classical, ML-based and hybrid intrusion detection approaches, comparing accuracy, precision, recall and F1-score along with deployment feasibility, scalability and latency.</div>
           <div class="project-tags">
             <span class="project-tag">Research</span>
             <span class="project-tag">IDS</span>
             <span class="project-tag">Cybersecurity</span>
             <span class="project-tag">ML Review</span>
           </div>
+          <a class="project-link" href="https://github.com/Sandeep37-s/ids_analysis" target="_blank" rel="noopener">View code ↗</a>
         </div>
 
       </div>
@@ -322,8 +416,8 @@
         <div>
           <div class="edu-degree">B.Tech in Computer Science & Engineering</div>
           <div class="edu-school">Central University of Jammu, J&K</div>
-          <div class="edu-period">Sep 2022 – May 2026</div>
-          <div class="edu-cgpa">📊 CGPA: <span class="counter-num" data-value="7.2">7.2</span> / 10 &nbsp;·&nbsp; Till 6th Semester</div>
+          <div class="edu-period">Sep 2022 – Jul 2026</div>
+          <div class="edu-cgpa">📊 CGPA: <span class="counter-num" data-value="7.5">7.5</span> / 10</div>
         </div>
       </div>
     </div>
@@ -337,7 +431,7 @@
       <div class="contact-grid">
         <div>
           <p class="contact-text reveal reveal-left">
-            I'm open to internship opportunities, project collaborations, research discussions, and AI/ML development roles. Whether it's Machine Learning, Generative AI, or intelligent automation — I'd love to connect and build something meaningful together.
+            I'm open to AI/ML Engineer, GenAI and software engineering roles, as well as project collaborations. Whether it's LLM applications, RAG, AI agents or full-stack products, I'd love to connect and build something meaningful together.
           </p>
           <div class="contact-items">
             <a href="tel:+916005362383" class="contact-item glass-card reveal reveal-left">
@@ -347,18 +441,18 @@
                 <div class="contact-item-val">+91-6005362383</div>
               </div>
             </a>
-            <a href="mailto:22becse37.cse@cujammu.ac.in" class="contact-item glass-card reveal reveal-left">
+            <a href="mailto:sandeep22112002@gmail.com" class="contact-item glass-card reveal reveal-left">
               <span class="contact-item-icon">✉️</span>
               <div>
                 <div class="contact-item-label">Email</div>
-                <div class="contact-item-val">22becse37.cse@cujammu.ac.in</div>
+                <div class="contact-item-val">sandeep22112002@gmail.com</div>
               </div>
             </a>
-            <a href="https://linkedin.com/in/sandeep-kumar" target="_blank" rel="noopener" class="contact-item glass-card reveal reveal-left">
+            <a href="https://www.linkedin.com/in/sandeep-kumar-r21831301" target="_blank" rel="noopener" class="contact-item glass-card reveal reveal-left">
               <span class="contact-item-icon">💼</span>
               <div>
                 <div class="contact-item-label">LinkedIn</div>
-                <div class="contact-item-val">linkedin.com/in/sandeep-kumar</div>
+                <div class="contact-item-val">linkedin.com/in/sandeep-kumar-r21831301</div>
               </div>
             </a>
             <a href="https://github.com/Sandeep37-s" target="_blank" rel="noopener" class="contact-item glass-card reveal reveal-left">
@@ -371,7 +465,7 @@
           </div>
         </div>
 
-        <form class="contact-form-side reveal reveal-right" onsubmit="return false;">
+        <form id="contact-form" class="contact-form-side reveal reveal-right" action="mailto:sandeep22112002@gmail.com" method="post" enctype="text/plain">
           <div class="form-group">
             <input type="text" id="cf-name" placeholder=" " required />
             <label for="cf-name">Your Name</label>
@@ -384,7 +478,7 @@
             <textarea rows="5" id="cf-message" placeholder=" " required></textarea>
             <label for="cf-message">Message</label>
           </div>
-          <a href="mailto:22becse37.cse@cujammu.ac.in" class="btn btn-primary" style="text-align:center;">Send Message →</a>
+          <button type="submit" class="btn btn-primary" style="text-align:center;">Send Message →</button>
           <p class="form-note">This will open your email client with pre-filled details.</p>
         </form>
       </div>
@@ -396,11 +490,11 @@
 <!-- FOOTER -->
 <footer class="reveal">
   <span class="footer-logo">SK.</span>
-  <span>© 2025 Sandeep Kumar · Built with HTML, CSS & JS</span>
+  <span>© 2026 Sandeep Kumar · Built with HTML, CSS & JS</span>
   <div class="social-links">
     <a href="https://github.com/Sandeep37-s" target="_blank" rel="noopener" class="social-link">GH</a>
-    <a href="https://linkedin.com/in/sandeep-kumar" target="_blank" rel="noopener" class="social-link">LI</a>
-    <a href="mailto:22becse37.cse@cujammu.ac.in" class="social-link">✉</a>
+    <a href="https://www.linkedin.com/in/sandeep-kumar-r21831301" target="_blank" rel="noopener" class="social-link">LI</a>
+    <a href="mailto:sandeep22112002@gmail.com" class="social-link">✉</a>
   </div>
 </footer>
 

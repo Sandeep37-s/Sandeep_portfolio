@@ -14,11 +14,21 @@ import './navbar.js';
 import { playHeroCounters } from './counters.js';
 import './animations.js';
 import './projectCards.js';
+import './contact.js';
+
+// Tells the safety timer in index.html that the scripts started.
+window.__portfolioBooted = true;
 
 const mainContent = document.getElementById('main-content');
 const heroRevealEls = document.querySelectorAll('.reveal-hero');
 
-runIntro().then(() => {
+// If the safety timer already showed the page without animations (scripts
+// were very slow), don't play the intro over content that is already visible.
+const intro = document.documentElement.classList.contains('js')
+  ? runIntro()
+  : Promise.resolve(removeIntroElements());
+
+intro.then(() => {
   if (mainContent) {
     mainContent.classList.add('revealed');
   }
@@ -29,3 +39,7 @@ runIntro().then(() => {
   heroRevealEls.forEach((el) => el.classList.add('visible'));
   playHeroCounters();
 });
+
+function removeIntroElements() {
+  ['loader', 'intro-canvas', 'skip-intro'].forEach((id) => document.getElementById(id)?.remove());
+}

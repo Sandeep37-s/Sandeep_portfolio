@@ -47,6 +47,7 @@
   .project-card, .skill-category, .edu-card { padding: 24px; }
 
   #skip-intro { bottom: 20px; right: 20px; padding: 8px 16px; font-size: 0.7rem; }
+  .scroll-hint { display: none; } /* overlapped the stacked buttons */
 }
 
 /* ---- Short viewports ---- */

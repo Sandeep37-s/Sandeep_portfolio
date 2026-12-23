@@ -7,9 +7,9 @@ import { prefersReducedMotion } from './utilities.js';
 const target = document.getElementById('role-text');
 
 const roles = [
-  '// AI/ML Engineer · GenAI Developer · CSE Student',
+  '// AI Engineer · GenAI Developer · SDE',
   '// LLM Pipelines · RAG Applications · Multi-Agent AI',
-  '// Flask · FastAPI · Computer Vision · NLP',
+  '// FastAPI · Next.js · Flutter · Computer Vision',
 ];
 
 if (target) {

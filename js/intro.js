@@ -6,9 +6,11 @@
 
 import { prefersReducedMotion, clamp, lerp } from './utilities.js';
 
-const PHASE_SCATTER_END = 900;    // ms — nodes fade in, drifting freely
-const PHASE_COLLAPSE_END = 3400;  // ms — nodes spiral inward
-const PHASE_FLASH_END = 4300;     // ms — singularity flashes & expands
+const PHASE_SCATTER_END = 500;    // ms — nodes fade in, drifting freely
+const PHASE_COLLAPSE_END = 1900;  // ms — nodes spiral inward
+const PHASE_FLASH_END = 2500;     // ms — singularity flashes & expands
+const MAX_INTRO_MS = 4500;        // hard cap: the page always shows by then
+const SEEN_KEY = 'sk-intro-seen';
 
 export function runIntro() {
   return new Promise((resolve) => {
@@ -27,14 +29,17 @@ export function runIntro() {
       skipBtn.style.opacity = '0';
       skipBtn.style.pointerEvents = 'none';
       setTimeout(() => {
+        loader?.remove();
         canvas.remove();
         skipBtn.remove();
         resolve();
       }, 500);
     };
 
-    // Reduced motion / no-canvas-support: skip straight to content.
-    if (prefersReducedMotion() || !canvas || !canvas.getContext) {
+    // Skip straight to content for reduced motion, no canvas support, a tab
+    // opened in the background (animation frames are paused there), or a
+    // visitor who already saw the intro in this browser session.
+    if (prefersReducedMotion() || !canvas || !canvas.getContext || document.hidden || introSeen()) {
       loader?.remove();
       canvas?.remove();
       skipBtn?.remove();
@@ -42,16 +47,29 @@ export function runIntro() {
       return;
     }
 
+    markIntroSeen();
+    // Whatever happens to the animation, never keep the page hidden for long.
+    setTimeout(finish, MAX_INTRO_MS);
+
     // Minimum loader time so it doesn't just flash.
     setTimeout(() => {
       loader.style.transition = 'opacity 0.35s ease';
       loader.style.opacity = '0';
       setTimeout(() => loader.remove(), 350);
       startCanvasIntro(canvas, finish, controller);
-    }, 500);
+    }, 300);
 
     skipBtn.addEventListener('click', finish, { once: true });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') finish(); }, { once: true });
   });
+}
+
+function introSeen() {
+  try { return sessionStorage.getItem(SEEN_KEY) === '1'; } catch { return false; }
+}
+
+function markIntroSeen() {
+  try { sessionStorage.setItem(SEEN_KEY, '1'); } catch { /* storage blocked: just replay */ }
 }
 
 function startCanvasIntro(canvas, onDone, controller) {

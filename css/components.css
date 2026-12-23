@@ -442,3 +442,18 @@ nav.scrolled {
 }
 .cursor-ring.hover-link { width: 58px; height: 58px; opacity: 0.9; background: rgba(79,227,255,0.06); }
 .cursor-ring.hover-drag { border-radius: 8px; }
+
+/* ---- Project "View code" link ---- */
+.project-card { display: flex; flex-direction: column; }
+.project-tags { margin-bottom: 18px; }
+.project-link {
+  margin-top: auto;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--cyan);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--motion-hover-duration) var(--motion-ease);
+}
+.project-link:hover { border-bottom-color: var(--cyan); }

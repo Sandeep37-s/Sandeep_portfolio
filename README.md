@@ -37,7 +37,7 @@ portfolio/
 │   ├── images/           → add project screenshots here
 │   ├── icons/            → add custom icon assets here
 │   ├── fonts/            → add self-hosted fonts here (optional)
-│   └── resume-placeholder.txt → replace with your resume.pdf
+│   └── Sandeep_Kumar_Resume.pdf → resume linked from the hero
 │── favicon/
 │   └── favicon.svg
 └── README.md
