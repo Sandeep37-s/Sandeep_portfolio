@@ -117,7 +117,7 @@ function startCanvasIntro(canvas, onDone, controller) {
     ctx.clearRect(0, 0, W, H);
 
     // Deep space vignette base
-    ctx.fillStyle = '#030303';
+    ctx.fillStyle = '#07050f';
     ctx.fillRect(0, 0, W, H);
 
     if (t < PHASE_SCATTER_END) {
@@ -167,7 +167,7 @@ function startCanvasIntro(canvas, onDone, controller) {
         const [x2, y2] = connections[(i + 3) % connections.length];
         const dist = Math.hypot(x2 - x1, y2 - y1);
         if (dist < W * 0.12) {
-          ctx.strokeStyle = `rgba(79,227,255,${0.12 * (1 - p)})`;
+          ctx.strokeStyle = `rgba(179,136,255,${0.12 * (1 - p)})`;
           ctx.beginPath();
           ctx.moveTo(x1, y1);
           ctx.lineTo(x2, y2);
@@ -180,15 +180,15 @@ function startCanvasIntro(canvas, onDone, controller) {
     const coreRadius = lerp(2, 46, eased) * dpr;
     const glowRadius = coreRadius * 5;
     const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, glowRadius);
-    glow.addColorStop(0, `rgba(155,107,255,${0.55 * eased})`);
-    glow.addColorStop(0.4, `rgba(79,227,255,${0.28 * eased})`);
-    glow.addColorStop(1, 'rgba(3,3,3,0)');
+    glow.addColorStop(0, `rgba(255,110,199,${0.55 * eased})`);
+    glow.addColorStop(0.4, `rgba(179,136,255,${0.28 * eased})`);
+    glow.addColorStop(1, 'rgba(7,5,15,0)');
     ctx.fillStyle = glow;
     ctx.beginPath();
     ctx.arc(cx, cy, glowRadius, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = '#050505';
+    ctx.fillStyle = '#0a0714';
     ctx.beginPath();
     ctx.arc(cx, cy, coreRadius, 0, Math.PI * 2);
     ctx.fill();
@@ -203,9 +203,9 @@ function startCanvasIntro(canvas, onDone, controller) {
     const radius = lerp(46 * dpr, maxDim, eased);
     const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
     glow.addColorStop(0, `rgba(255,255,255,${1 - eased * 0.4})`);
-    glow.addColorStop(0.15, `rgba(180,225,255,${0.9 - eased * 0.5})`);
-    glow.addColorStop(0.5, `rgba(79,227,255,${0.4 * (1 - eased)})`);
-    glow.addColorStop(1, 'rgba(3,3,3,0)');
+    glow.addColorStop(0.15, `rgba(232,212,255,${0.9 - eased * 0.5})`);
+    glow.addColorStop(0.5, `rgba(179,136,255,${0.4 * (1 - eased)})`);
+    glow.addColorStop(1, 'rgba(7,5,15,0)');
     ctx.fillStyle = glow;
     ctx.beginPath();
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -215,7 +215,7 @@ function startCanvasIntro(canvas, onDone, controller) {
   function drawNode(x, y, size, alpha) {
     ctx.beginPath();
     ctx.arc(x, y, size * dpr, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(150,220,255,${alpha})`;
+    ctx.fillStyle = `rgba(255,205,236,${alpha})`;
     ctx.fill();
   }
 

@@ -67,7 +67,7 @@ if (hasFinePointer()) {
       p.style.cssText = `
         position:fixed; left:${x}px; top:${y}px;
         width:4px; height:4px; border-radius:50%;
-        background: radial-gradient(circle, #4fe3ff, transparent);
+        background: radial-gradient(circle, #b388ff, transparent);
         pointer-events:none; z-index:9997;
         transform: translate(-50%,-50%);
         transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), opacity 0.5s ease;

@@ -1,0 +1,131 @@
+/* ==========================================================================
+   AESTHETIC — "Synthetic Dusk" finishing layer
+   Film grain, flowing gradient text, an AI prompt-bar hero line and
+   softer two-tone glows. Loaded after the base styles, before responsive.
+   ========================================================================== */
+
+@keyframes gradient-flow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes spark-spin {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50%      { transform: rotate(180deg) scale(1.15); }
+}
+
+/* ---- Film grain over everything (very subtle) ---- */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Text selection ---- */
+::selection { background: rgba(255, 110, 199, 0.35); color: #fff; }
+
+/* ---- Flowing gradient on every gradient headline ---- */
+.hero-name .line2,
+.section-title em,
+.btn-primary {
+  background-size: 220% 220%;
+  animation: gradient-flow 9s ease-in-out infinite;
+}
+
+/* ---- Section backgrounds: a faint dusk wash instead of flat panels ---- */
+#skills, #projects, #contact {
+  background:
+    radial-gradient(900px 420px at 85% 0%, rgba(255, 110, 199, 0.06), transparent 70%),
+    radial-gradient(800px 400px at 0% 100%, rgba(155, 123, 255, 0.07), transparent 70%),
+    var(--bg-deep);
+}
+
+/* ---- Hero role line styled as an AI prompt bar ---- */
+.hero-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: min(540px, 100%);
+  padding: 12px 12px 12px 18px;
+  border-radius: 16px;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px rgba(155, 123, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-primary);
+}
+.prompt-spark {
+  display: inline-block;
+  font-size: 1rem;
+  background: var(--gradient-aurora);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: spark-spin 6s ease-in-out infinite;
+}
+.prompt-send {
+  margin-left: auto;
+  flex-shrink: 0;
+  width: 30px; height: 30px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-aurora);
+  color: var(--text-on-accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.hero-role .caret { background: var(--accent-2); }
+#role-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- Hero orbs: lavender + rose + amber ---- */
+.hero-glow-orb.orb-a { background: radial-gradient(circle, rgba(155, 123, 255, 0.22) 0%, transparent 70%); }
+.hero-glow-orb.orb-b { background: radial-gradient(circle, rgba(255, 110, 199, 0.16) 0%, transparent 70%); }
+#hero::after {
+  content: '';
+  position: absolute;
+  width: 360px; height: 360px;
+  right: 22%; bottom: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 184, 107, 0.10) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ---- Cards: two-tone glow on hover ---- */
+.glass-card:hover {
+  box-shadow: var(--shadow-lift), 0 0 0 1px rgba(255, 110, 199, 0.12), 0 18px 50px -12px rgba(155, 123, 255, 0.35);
+}
+.btn:hover { box-shadow: 0 12px 36px -8px rgba(255, 110, 199, 0.45); }
+
+/* ---- Icon tiles for the About facts and Education ---- */
+.fact-icon, .edu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(155, 123, 255, 0.18), rgba(255, 110, 199, 0.14));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.fact-icon { width: 42px; height: 42px; min-width: 42px; font-size: 1.2rem; }
+.edu-icon { width: 84px; height: 84px; min-width: 84px; border-radius: 20px; font-size: 2.6rem; }
+
+/* ---- Section eyebrow: gradient rule ---- */
+.section-eyebrow::before { background: var(--gradient-aurora); }
+
+/* ---- Project tags: rose chips ---- */
+.project-tag { background: rgba(255, 110, 199, 0.08); border-color: rgba(255, 110, 199, 0.25); }
+
+@media (max-width: 600px) {
+  .hero-role { padding: 10px 10px 10px 14px; gap: 8px; }
+  .prompt-send { width: 26px; height: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-name .line2, .section-title em, .btn-primary, .prompt-spark { animation: none; }
+}

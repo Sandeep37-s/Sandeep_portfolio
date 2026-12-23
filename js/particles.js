@@ -69,8 +69,8 @@ if (canvas) {
       H * 0.25,
       W * 0.6
     );
-    aurora.addColorStop(0, 'rgba(155,107,255,0.05)');
-    aurora.addColorStop(1, 'rgba(3,3,3,0)');
+    aurora.addColorStop(0, 'rgba(255,110,199,0.05)');
+    aurora.addColorStop(1, 'rgba(7,5,15,0)');
     ctx.fillStyle = aurora;
     ctx.fillRect(0, 0, W, H);
 
@@ -82,8 +82,8 @@ if (canvas) {
       H * 0.7,
       W * 0.5
     );
-    aurora2.addColorStop(0, 'rgba(79,227,255,0.04)');
-    aurora2.addColorStop(1, 'rgba(3,3,3,0)');
+    aurora2.addColorStop(0, 'rgba(179,136,255,0.04)');
+    aurora2.addColorStop(1, 'rgba(7,5,15,0)');
     ctx.fillStyle = aurora2;
     ctx.fillRect(0, 0, W, H);
 
@@ -93,7 +93,7 @@ if (canvas) {
       const a = 0.3 + Math.sin(s.twinkle) * 0.25;
       ctx.beginPath();
       ctx.arc(s.x + parallaxX * 0.15, s.y + parallaxY * 0.15, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(210,225,255,${a})`;
+      ctx.fillStyle = `rgba(238,228,255,${a})`;
       ctx.fill();
     });
 
@@ -107,7 +107,7 @@ if (canvas) {
         if (p.y < 0) p.y = H;
         if (p.y > H) p.y = 0;
       }
-      const color = p.hue === 'cyan' ? '79,227,255' : '155,107,255';
+      const color = p.hue === 'cyan' ? '179,136,255' : '255,110,199';
       ctx.beginPath();
       ctx.arc(p.x + parallaxX * 0.4, p.y + parallaxY * 0.4, p.r, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(${color},${p.alpha})`;
@@ -125,7 +125,7 @@ if (canvas) {
           ctx.beginPath();
           ctx.moveTo(particles[i].x + parallaxX * 0.4, particles[i].y + parallaxY * 0.4);
           ctx.lineTo(particles[j].x + parallaxX * 0.4, particles[j].y + parallaxY * 0.4);
-          ctx.strokeStyle = `rgba(120,190,255,${0.07 * (1 - dist / maxDist)})`;
+          ctx.strokeStyle = `rgba(205,150,255,${0.07 * (1 - dist / maxDist)})`;
           ctx.lineWidth = 0.6 * dpr;
           ctx.stroke();
         }

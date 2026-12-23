@@ -28,7 +28,7 @@
   height: 56px;
   border-radius: 50%;
   border: 2px solid var(--glass-border);
-  border-top-color: var(--cyan);
+  border-top-color: var(--accent);
   animation: spin 0.9s linear infinite;
 }
 
@@ -51,6 +51,6 @@
   transition: border-color var(--motion-hover-duration) var(--motion-ease), color var(--motion-hover-duration) var(--motion-ease);
 }
 #skip-intro:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
+  border-color: var(--accent);
+  color: var(--accent);
 }

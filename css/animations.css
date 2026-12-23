@@ -83,12 +83,12 @@
 }
 .hero-glow-orb.orb-a {
   width: 620px; height: 620px;
-  background: radial-gradient(circle, rgba(155,107,255,0.16) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255,110,199,0.16) 0%, transparent 70%);
   top: -140px; right: -140px;
 }
 .hero-glow-orb.orb-b {
   width: 420px; height: 420px;
-  background: radial-gradient(circle, rgba(79,227,255,0.12) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(179,136,255,0.12) 0%, transparent 70%);
   bottom: -60px; left: 80px;
   animation-direction: reverse;
   animation-duration: 6.5s;

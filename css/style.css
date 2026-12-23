@@ -65,7 +65,7 @@ section { position: relative; }
 .section-eyebrow {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--cyan);
+  color: var(--accent);
   letter-spacing: 3px;
   text-transform: uppercase;
   margin-bottom: var(--space-sm);
@@ -77,7 +77,7 @@ section { position: relative; }
   content: '';
   width: 28px;
   height: 1px;
-  background: var(--cyan);
+  background: var(--accent);
 }
 
 .section-title {
@@ -97,7 +97,7 @@ section { position: relative; }
   background-clip: text;
 }
 .section-title.visible {
-  text-shadow: 0 0 22px rgba(79, 227, 255, 0.16);
+  text-shadow: 0 0 22px rgba(179,136,255, 0.16);
 }
 /* Accent underline grows left -> right once the heading has revealed */
 .section-title::after {
@@ -131,7 +131,7 @@ section { position: relative; }
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(500px circle at var(--spot-x) var(--spot-y), rgba(79,227,255,0.06), transparent 65%);
+  background: radial-gradient(500px circle at var(--spot-x) var(--spot-y), rgba(179,136,255,0.06), transparent 65%);
   pointer-events: none;
   transition: background 0.1s linear;
 }
@@ -140,8 +140,8 @@ section { position: relative; }
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(79,227,255,0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(79,227,255,0.035) 1px, transparent 1px);
+    linear-gradient(rgba(179,136,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(179,136,255,0.035) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 60% 60% at 50% 40%, black 20%, transparent 75%);
 }
@@ -163,7 +163,7 @@ section { position: relative; }
   display: inline-block;
   width: 2px;
   height: 1em;
-  background: var(--cyan);
+  background: var(--accent);
   margin-left: 2px;
   vertical-align: -2px;
   animation: caret-blink 1s steps(1) infinite;
@@ -221,7 +221,7 @@ section { position: relative; }
 .scroll-line {
   width: 1px;
   height: 46px;
-  background: linear-gradient(to bottom, var(--cyan), transparent);
+  background: linear-gradient(to bottom, var(--accent), transparent);
 }
 
 /* ---- About ---- */
@@ -265,7 +265,7 @@ section { position: relative; }
   top: 8px;
   bottom: 8px;
   width: 1px;
-  background: linear-gradient(to bottom, var(--cyan), var(--violet) 60%, transparent);
+  background: linear-gradient(to bottom, var(--accent), var(--accent-2) 60%, transparent);
 }
 .timeline-progress {
   position: absolute;
@@ -273,8 +273,8 @@ section { position: relative; }
   top: 8px;
   width: 1px;
   height: 0%;
-  background: var(--cyan);
-  box-shadow: 0 0 10px var(--cyan);
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
   transition: height 0.2s linear;
 }
 
